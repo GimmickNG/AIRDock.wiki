@@ -1,4 +1,3 @@
-# Getting Started
 Any basic docking mechanism makes use of the following:
 - `IBasicDocker` - This handles most of the docking operations;
 - `IPanel`s - These are the panels which are to be docked, and
