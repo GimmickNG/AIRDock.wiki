@@ -4,11 +4,11 @@ Any basic docking mechanism makes use of the following:
 - `IContainer`s - These hold the panels which are to be docked.
 
 A default configuration is already supplied in AIRDock by defaults; they are:
-- AIRDock - This is the default `IBasicDocker` and the `ICustomizableDocker` (more on that later) implementation class. 
-- DefaultContainer - This is the default `IContainer` implementation.
-- DefaultPanel - This is the default `IPanel` implementation.
+- `AIRDock` - This is the default `IBasicDocker` and the `ICustomizableDocker` (more on that later) implementation class. 
+- `DefaultContainer` - This is the default `IContainer` implementation.
+- `DefaultPanel` - This is the default `IPanel` implementation.
 
-## A Simple Docking Test
+## A Simple Docking Tutorial
 At the end of this, you should have 3 default panels on the screen, each which can be docked to each others' windows by clicking and dragging on their bottom bars.
 
 ### Step 1 - Setting up the `AIRDock` instance
@@ -87,4 +87,111 @@ package
 ```
 
 ### Step 3: Adding the Panels
-So far, we've set up the `IBasicDocker` instance, and created a root container which was added to the stage. It still looks quite empty, though - let's solve that by adding some _panels_.
+So far, we've set up the `IBasicDocker` instance, and created a root container which was added to the stage. It still looks quite _empty_, though - let's solve that by adding some panels.
+
+There are 2 ways of attaching panels to an `IBasicDocker` instance - either a panel can be created using the `createPanel()` method of the `IBasicDocker`, or the panel can be created externally, and the `setupPanel()` method of the `IBasicDocker` called with the panel passed into the function. The second option is more useful, although there are a few cases where the first is more appropriate; here, since we're only concerned with the defaults, we'll create a `DefaultPanel` and attach it to the root container.
+
+Much like a container, a panel also requires a set of configuration options to be passed to the `IBasicDocker`; internally, this is used by the `IBasicDocker`'s IPanelFactory to initialize the panel. Since the default panel factory produces `DefaultPanel`s, no extra effort is needed - just creating a panel configuration and passing it. In this case, the default panel's configuration requires only the width and height; a color parameter is also present, which is the background color of the panel that's going to be created. If left blank, the background color of the panel will be black. We'll choose a more colorful layout, and so we'll also set the color parameter to be a random color each time (note that this is a 32-bit AARRGGBB color, and not a 24-bit RRGGBB color; passing a 24-bit integer will result in a transparent panel since its background color will have an alpha of 0.)
+
+There are two things to note here:
+- A new `PanelConfig` instance need not be created for each panel - since the panel factory only requires it at the time of initialization, the same instance can be reused with different options each time.
+- A panel created via `createPanel()`, like the ones here, are already setup; it is not required (and indeed, not recommended) to call `setupPanel()` with them either.
+
+After calling the `createPanel()` method, a new `IPanel` (in this case, a `DefaultPanel`) instance is returned. We're going to attach this to the root container, so keep a reference to it handy.
+
+#### Step 3.5 Adding Panels to the Root Container
+Adding a panel to a container is relatively straightforward: the `IContainer` interface defines the following function:
+
+`public function addToSide(side:int, panel:IPanel):IContainer`
+
+This function takes a side* (to which the panel is added), and the panel itself, and returns an `IContainer` instance, which is the container to which the panel has been added. This can be the same container (if the side is `PanelContainerSide.FILL`), or a subcontainer (if the side is any of the other 4.)
+
+For now, we'll add the panel to the centre (that is, `PanelContainerSide.FILL`.) You should have the following code:
+
+```
+package
+{
+    import airdock.AIRDock;
+    import airdock.enums.DockDefaults;
+    import airdock.enums.PanelContainerSide;
+    import airdock.config.ContainerConfig;
+    import flash.display.Sprite;
+    public class DockingTest extends Sprite
+    {
+        private var docker:ICustomizableDocker;
+        public function DockingTest()
+        {
+            var config:ContainerConfig;
+            var rootContainer:IContainer;
+                        
+            var panel:IPanel;
+            var panelConfig:PanelConfig;
+            
+            panelConfig = new PanelConfig();
+            panelConfig.color = Math.random() * 0xFFFFFFFF;    //32-bit AARRGGBB color
+            panelConfig.width = panelConfig.height = 400;
+
+            docker = AIRDock.create(DockDefaults.createDefaultOptions(stage));
+            config = new ContainerConfig();
+            config.width = config.height = 400;    //a 400x400 container
+            rootContainer = docker.createContainer(config);
+            
+            panel = docker.createPanel(panelConfig);
+            rootContainer.addToSide(PanelContainerSide.FILL, panel);
+            
+            stage.addChild(rootContainer as DisplayObject);
+        }
+    }
+}
+```
+
+Repeat the panel creation section again; this time, we'll add it to the left (`PanelContainerSide.LEFT`) and the BOTTOM (`PanelContainerSide.BOTTOM`) side, just to see what the final layout looks like (for rules on docking layouts, please see the _Docking Rules_ page); you should end up with:
+
+```
+package
+{
+    import airdock.AIRDock;
+    import airdock.enums.DockDefaults;
+    import airdock.enums.PanelContainerSide;
+    import airdock.config.ContainerConfig;
+    import flash.display.Sprite;
+    public class DockingTest extends Sprite
+    {
+        private var docker:ICustomizableDocker;
+        public function DockingTest()
+        {
+            var config:ContainerConfig;
+            var rootContainer:IContainer;
+                        
+            var panel:IPanel;
+            var panelConfig:PanelConfig;
+            
+            docker = AIRDock.create(DockDefaults.createDefaultOptions(stage));
+            config = new ContainerConfig();
+            config.width = config.height = 400;    //a 400x400 container
+            rootContainer = docker.createContainer(config);
+            
+            panelConfig = new PanelConfig();
+            panelConfig.color = Math.random() * 0xFFFFFFFF;    //32-bit AARRGGBB color
+            panelConfig.width = panelConfig.height = 400;
+            panel = docker.createPanel(panelConfig);
+            rootContainer.addToSide(PanelContainerSide.FILL, panel);
+            
+            panelConfig.color = Math.random() * 0xFFFFFFFF;
+            panel = docker.createPanel(panelConfig);
+            rootContainer.addToSide(PanelContainerSide.LEFT, panel);
+            
+            panelConfig.color = Math.random() * 0xFFFFFFFF;
+            panel = docker.createPanel(panelConfig);
+            rootContainer.addToSide(PanelContainerSide.RIGHT, panel);
+            
+            stage.addChild(rootContainer as DisplayObject);
+        }
+    }
+}
+```
+
+You should now see 3 panels on the stage's root container; play around with it! And with that, that's the end of this tutorial.
+
+## Notes
+*There are 5 sides: TOP, BOTTOM, LEFT, RIGHT and FILL, as defined in the `PanelContainerSide` enumeration class. These attach the panel or container to the top, bottom, left, right or the entire container, respectively. Wasn't that easy? (A few caveats are underlined in the page _Docking Rules_.)
