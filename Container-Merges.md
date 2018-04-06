@@ -26,7 +26,7 @@ The default implementation, `DefaultContainer`, is internally represented as a f
 
 A simple sequence of steps is shown for the above scenario, in two ways: how it _can_ be done, and how it _is_ done.
 
-*How it can be done*:
+**How it can be done:**
 1. Remove A from X.
 
     ```
