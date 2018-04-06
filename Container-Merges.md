@@ -131,7 +131,7 @@ The `mergeIntoContainer()` function defined in the `IContainer` interface is the
 Merging is performed recursively in postorder. That is, if A has subcontainers below it and B also has subcontainers below it, then first A's subcontainers are merged with B's subcontainers, propagating upward until finally A's contents are merged with B's.
 
 ### Why?
-Remember the earlier bit about parked containers? Parked containers are rooted containers, and more importantly, are _never removed from their panel's `nativeWindow`'s stage_. If the first method of moving containers (that is, directly adding them) were used, then the following would occur:
+Remember the [[earlier bit about parked containers|Getting-Started#step-2-creating-a-root-container]]? Parked containers are rooted containers, and more importantly, are _never removed from their panel's `nativeWindow`'s stage_. If the first method of moving containers (that is, directly adding them) were used, then the following would occur:
 
 ```
          BEFORE
