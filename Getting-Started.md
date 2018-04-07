@@ -145,7 +145,7 @@ package
 }
 ```
 
-Repeat the panel creation section again; this time, we'll add it to the left (`PanelContainerSide.LEFT`) and the BOTTOM (`PanelContainerSide.BOTTOM`) side, just to see what the final layout looks like (for rules on docking layouts, please see the _Docking Rules_ page); you should end up with:
+Repeat the panel creation section again; this time, we'll add it to the left (`PanelContainerSide.LEFT`) and the BOTTOM (`PanelContainerSide.BOTTOM`) side, just to see what the final layout looks like (for rules on container layouts, please see the [[Container Sides]] page); you should end up with:
 
 ```
 package
@@ -194,4 +194,4 @@ package
 You should now see 3 panels on the stage's root container; play around with it! And with that, that's the end of this tutorial.
 
 ## Notes
-*There are 5 sides: TOP, BOTTOM, LEFT, RIGHT and FILL, as defined in the `PanelContainerSide` enumeration class. These attach the panel or container to the top, bottom, left, right or the entire container, respectively. Wasn't that easy? (A few caveats are underlined in the page _Docking Rules_.)
+*There are 5 sides: TOP, BOTTOM, LEFT, RIGHT and FILL, as defined in the `PanelContainerSide` enumeration class. These attach the panel or container to the top, bottom, left, right or the entire container, respectively. Wasn't that easy? (A few caveats are underlined in the page [[Container Sides]].)
