@@ -163,7 +163,7 @@ Remember: *Don't mix up the order!*
 * Serialization is more tricky because the order of insertion has to be kept track of as well, requiring a linear instead of an associative data structure
 * Really unbalanced trees can be produced in extreme cases:
 
-> Assume containers `[B, C, D, E, F, G, H ...]` are to be added to `A` in alternating `TOP`-`LEFT` sides:
+> Assume containers `[B, C, D, E, F, G, H ...]` are to be added to `A` in alternating `TOP`-`LEFT` sides (where + indicates a container is on the `TOP` side and * indicates a container is on the `LEFT` side):
 
 ```
                                                                                          A:
