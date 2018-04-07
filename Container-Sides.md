@@ -95,15 +95,15 @@ For an example of #1, #2, and #4, consider the following case:
 2. Add container `C` to `A`. Here, though, the current "side" of `A` is `LEFT`. `C` is being added to the `TOP` side, but `TOP` is anti-complementary to `LEFT`; as a result, `A`'s entire subtree will be merged into a new container, `Y`, and `C` will be added to the `TOP` side:
 
 ```
-                ┌───────────────────┐
-     A          │                   │
-   /   \        │         C         │
-  C     Y       │                   │
-  |    / \      ├─────────┬─────────┤
-  *   B   Z     │         │         │
-      |   |     │    B    │    Z    │
-      *   *     │         │         │
-                └─────────┴─────────┘
+              ┌───────────────────┐
+     A        │                   │
+   /   \      │         C         │
+  C     Y     │                   │
+  |    / \    ├─────────┬─────────┤
+  *   B   Z   │         │         │
+      |   |   │    B    │    Z    │
+      *   *   │         │         │
+              └─────────┴─────────┘
 ```
 
 On the other hand, if `C` were added first and then `B`, i.e. `TOP` followed by `LEFT`, then the following steps would occur instead:
@@ -125,15 +125,15 @@ On the other hand, if `C` were added first and then `B`, i.e. `TOP` followed by 
 2. Add container `B` to `A`. Here, though, the current "side" of `A` is `TOP`. `B` is being added to the `LEFT` side, but `LEFT` is anti-complementary to `TOP`; as a result, `A`'s entire subtree will be merged into a new container, `Y`, and `B` will be added to the `LEFT` side:
 
 ```
-                ┌─────────┬─────────┐
-     A          │         │         │
-   /   \        │         │    C    │
-  B     Y       │         │         │
-  |    / \      │    B    ├─────────┤
-  *   C   Z     │         │         │
-      |   |     │         │    Z    │
-      *   *     │         │         │
-                └─────────┴─────────┘
+              ┌─────────┬─────────┐
+     A        │         │         │
+   /   \      │         │    C    │
+  B     Y     │         │         │
+  |    / \    │    B    ├─────────┤
+  *   C   Z   │         │         │
+      |   |   │         │    Z    │
+      *   *   │         │         │
+              └─────────┴─────────┘
 ```
 
 Remember: *Don't mix up the order!*
@@ -166,24 +166,24 @@ Remember: *Don't mix up the order!*
 > Assume containers `[B, C, D, E, F, G, H ...]` are to be added to `A` in alternating `TOP`-`LEFT` sides (where + indicates a container is on the `TOP` side and * indicates a container is on the `LEFT` side):
 
 ```
-                                                                                         A:
-          _____  A+ _____                                 ┌──────────────────────────────┬───────────────────────────────┐
-         /               \                                │                              │                               │
-        H+            ___ T*____                          │                              │                               │
-        |            /          \                         │                              │                               │
-        *           G*       ___ U+___                    │                              │               C               │
-                    |       /         \                   │                              │                               │
-                    *      F+       __ V*__               │                              │                               │
-                           |       /       \              │                              │                               │
-                           *      E*      _ W+_           │               H              ├───────────────┬───────────────┤
-                                  |      /     \          │                              │               │               │
-                                  *     D+      X*        │                              │               │       E       │
-                                        |     /   \       │                              │               │               │
-                                        *    C*    Y+     │                              │       D       ├───────┬───────┤
-                                             |    /  \    │                              │               │       │   G   │
-                                             *   B+   Z   │                              │               │   F   ├───┬───┤
-                                                 |    |   │                              │               │       │ H │...│
-                                                 *    *   └──────────────────────────────┴───────────────┴───────┴───┴───┘
+                                                                        A:
+   __A+__                         ┌──────────────────────────────┬───────────────────────────────┐
+  /      \                        │                              │                               │
+ H+    __T*__                     │                              │                               │
+ |    /      \                    │                              │                               │
+ *   G*    __U+__                 │                              │               C               │
+     |    /      \                │                              │                               │
+     *   F+    __V*__             │                              │                               │
+         |    /      \            │                              │                               │
+         *   E*     _W+_          │               H              ├───────────────┬───────────────┤
+             |     /    \         │                              │               │               │
+             *    D+     X*       │                              │               │       E       │
+                  |    /   \      │                              │               │               │
+                  *   C*   Y+     │                              │       D       ├───────┬───────┤
+                      |   /  \    │                              │               │       │   G   │
+                      *  B+   Z   │                              │               │   F   ├───┬───┤
+                         |    |   │                              │               │       │ H │...│
+                         *    *   └──────────────────────────────┴───────────────┴───────┴───┴───┘
 
-Extra truncated due to size constraints.
+(Extra truncated due to size constraints.)
 ```
