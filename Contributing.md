@@ -20,4 +20,4 @@ A better solution is to have a dedicated interface which handles the job of rend
 <sup>1. "Better" is a subjective measurement. However, in most cases, a feature which can be better performed by a third party library is that feature which may take a significant amount of time to implement, or introduces extra bloat not directly contributing to the main library, or one which is performed more efficiently by a third-party alternative. 
 This does not mean that bloat is acceptable if it is related to the main library, nor does it mean that if your implementation is the most efficient compared to third party alternatives, then it can be included; a holistic analysis of the feature has to be performed, in view of keeping the library as lean as possible. In short: `if you have to ask, then you should probably delegate it out.`</sup>
 
-<sup>2. Developer here refers to one who uses the AIRDock library, not one who works on it.</sup>
+<sup>2. Here, _developer_ refers to one who uses the AIRDock library, not one who works on it.</sup>
