@@ -104,16 +104,16 @@ Adding a panel to a container is relatively straightforward: the `IContainer` in
 
 `public function addToSide(side:int, panel:IPanel):IContainer`
 
-This function takes a side* (to which the panel is added), and the panel itself, and returns an `IContainer` instance, which is the container to which the panel has been added. This can be the same container (if the side is `PanelContainerSide.FILL`), or a subcontainer (if the side is any of the other 4.)
+This function takes a side* (to which the panel is added), and the panel itself, and returns an `IContainer` instance, which is the container to which the panel has been added. This can be the same container (if the side is `ContainerSide.FILL`), or a subcontainer (if the side is any of the other 4.)
 
-For now, we'll add the panel to the centre (that is, `PanelContainerSide.FILL`.) You should have the following code:
+For now, we'll add the panel to the centre (that is, `ContainerSide.FILL`.) You should have the following code:
 
 ```
 package
 {
     import airdock.AIRDock;
     import airdock.enums.DockDefaults;
-    import airdock.enums.PanelContainerSide;
+    import airdock.enums.ContainerSide;
     import airdock.config.ContainerConfig;
     import flash.display.Sprite;
     public class DockingTest extends Sprite
@@ -137,7 +137,7 @@ package
             rootContainer = docker.createContainer(config);
             
             panel = docker.createPanel(panelConfig);
-            rootContainer.addToSide(PanelContainerSide.FILL, panel);
+            rootContainer.addToSide(ContainerSide.FILL, panel);
             
             stage.addChild(rootContainer as DisplayObject);
         }
@@ -145,14 +145,14 @@ package
 }
 ```
 
-Repeat the panel creation section again; this time, we'll add it to the left (`PanelContainerSide.LEFT`) and the BOTTOM (`PanelContainerSide.BOTTOM`) side, just to see what the final layout looks like (for rules on container layouts, please see the [[Container Sides]] page); you should end up with:
+Repeat the panel creation section again; this time, we'll add it to the left (`ContainerSide.LEFT`) and the BOTTOM (`ContainerSide.BOTTOM`) side, just to see what the final layout looks like (for rules on container layouts, please see the [[Container Sides]] page); you should end up with:
 
 ```
 package
 {
     import airdock.AIRDock;
     import airdock.enums.DockDefaults;
-    import airdock.enums.PanelContainerSide;
+    import airdock.enums.ContainerSide;
     import airdock.config.ContainerConfig;
     import flash.display.Sprite;
     public class DockingTest extends Sprite
@@ -175,15 +175,15 @@ package
             panelConfig.color = Math.random() * 0xFFFFFFFF;    //32-bit AARRGGBB color
             panelConfig.width = panelConfig.height = 400;
             panel = docker.createPanel(panelConfig);
-            rootContainer.addToSide(PanelContainerSide.FILL, panel);
+            rootContainer.addToSide(ContainerSide.FILL, panel);
             
             panelConfig.color = Math.random() * 0xFFFFFFFF;
             panel = docker.createPanel(panelConfig);
-            rootContainer.addToSide(PanelContainerSide.LEFT, panel);
+            rootContainer.addToSide(ContainerSide.LEFT, panel);
             
             panelConfig.color = Math.random() * 0xFFFFFFFF;
             panel = docker.createPanel(panelConfig);
-            rootContainer.addToSide(PanelContainerSide.RIGHT, panel);
+            rootContainer.addToSide(ContainerSide.RIGHT, panel);
             
             stage.addChild(rootContainer as DisplayObject);
         }
@@ -194,4 +194,4 @@ package
 You should now see 3 panels on the stage's root container; play around with it! And with that, that's the end of this tutorial.
 
 ## Notes
-*There are 5 sides: TOP, BOTTOM, LEFT, RIGHT and FILL, as defined in the `PanelContainerSide` enumeration class. These attach the panel or container to the top, bottom, left, right or the entire container, respectively. Wasn't that easy? (A few caveats are underlined in the page [[Container Sides]].)
+*There are 5 sides: TOP, BOTTOM, LEFT, RIGHT and FILL, as defined in the `ContainerSide` enumeration class. These attach the panel or container to the top, bottom, left, right or the entire container, respectively. Wasn't that easy? (A few caveats are underlined in the page [[Container Sides]].)
