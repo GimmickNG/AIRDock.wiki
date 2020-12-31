@@ -1,10 +1,10 @@
-There are five sides in the `PanelContainerSide` enumeration class, which are:
+There are five sides in the `ContainerSide` enumeration class, which are:
 
-* `PanelContainerSide.FILL` - Adds a panel to the same container
-* `PanelContainerSide.LEFT` - Adds a panel to the left subcontainer of the current container
-* `PanelContainerSide.RIGHT` - Adds a panel to the right subcontainer of the current container
-* `PanelContainerSide.TOP` - Adds a panel to the top subcontainer of the current container
-* `PanelContainerSide.BOTTOM` - Adds a panel to the bottom subcontainer of the current container
+* `ContainerSide.FILL` - Adds a panel to the same container
+* `ContainerSide.LEFT` - Adds a panel to the left subcontainer of the current container
+* `ContainerSide.RIGHT` - Adds a panel to the right subcontainer of the current container
+* `ContainerSide.TOP` - Adds a panel to the top subcontainer of the current container
+* `ContainerSide.BOTTOM` - Adds a panel to the bottom subcontainer of the current container
 
 If there is no subcontainer, then a new subcontainer is created; this process occurs with two possible conditions:
 
@@ -187,3 +187,6 @@ H+    T*                 │                              │                   
 
 (Extra truncated due to size constraints.)
 ```
+
+### Notes about older versions
+The newer version contains breaking changes over the older versions, which used the `PanelContainerSide` class to refer to the same concept (instead of `ContainerSide`), and an `int` datatype instead of a `String`. This has knock-on effects regarding resolvers - namely, newer versions allow for multiple side codes to be scanned in a single function call, something that is not possible in older versions.
